@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volt.fun Hub</title>
+<style>
+body { margin:0; font-family:Arial; background:#f0f0f0; transition:0.3s;}
+body.dark {background:#1b1b2f; color:white;}
+header{display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#ffeb3b;}
+header h1{margin:0; font-size:2em;}
+header h1 span{color:#001f5b;}
+#modeToggle{cursor:pointer; font-size:1.2em; padding:5px 10px; background:#001f5b; color:#ffeb3b; border:none; border-radius:5px;}
+.games{display:flex; flex-wrap:wrap; justify-content:center; padding:20px; gap:20px;}
+.game-card{width:200px; height:200px; background:#ffeb3b; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; transition:0.2s;}
+.game-card:hover{transform:scale(1.05);}
+.game-card h2{margin:10px 0 0 0; color:#001f5b;}
+#reviewBar{padding:15px; text-align:center; background:#eee;}
+#reviewBar.dark{background:#2b2b44; color:white;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Volt<span>.fun</span></h1>
+<button id="modeToggle">🌙</button>
+</header>
+
+<section class="games">
+<div class="game-card" onclick="alert('Launching Chicken Launcher!')"><h2>Chicken Launcher</h2></div>
+<div class="game-card" onclick="alert('Launching VoltWing Volleyball!')"><h2>VoltWing Volleyball</h2></div>
+<div class="game-card" onclick="alert('Launching Egg Volleyball!')"><h2>Egg Volleyball</h2></div>
+</section>
+
+<footer id="reviewBar">
+<div id="reviewStars">⭐⭐⭐⭐⭐</div>
+<input type="text" placeholder="Leave your feedback...">
+</footer>
+
+<script>
+const toggle=document.getElementById('modeToggle');
+toggle.addEventListener('click',()=>{document.body.classList.toggle('dark'); document.getElementById('reviewBar').classList.toggle('dark'); toggle.textContent=document.body.classList.contains('dark')?'🌞':'🌙';});
+</script>
+
+</body>
+</html>
